@@ -163,6 +163,14 @@ const studies={
       ['Possible ARP spoofing','I flagged conflicting IP-to-MAC mappings and repeated unsolicited ARP replies for review.']
     ]
   },
+  antminer:{
+    field:'Mining hardware',
+    lead:'I set up a Bitmain Antminer to mine Bitcoin using Braiins OS firmware.',
+    diagram:'assets/folio/antminer.svg',alt:'Illustration of an air-cooled Antminer.',
+    steps:[
+      ['Firmware','Braiins OS lets operators set a power limit and automatically tunes individual chips within that budget.']
+    ]
+  },
   flux:{
     field:'Distributed infrastructure',
     lead:'I deployed a WordPress site on FluxCloud and operated a FluxNode.',

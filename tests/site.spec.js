@@ -28,7 +28,7 @@ test('mobile menu and responsive layout', async ({page}) => {
 test('projects, filters, images and case studies', async ({page}) => {
   await page.goto('/#/trajectory');
   await expect(page.locator('#work')).toBeInViewport();
-  for (const [filter,count] of [['security',4],['systems',4],['all',8]]) {
+  for (const [filter,count] of [['security',4],['systems',5],['all',9]]) {
     await page.locator('[data-filter="'+filter+'"]').click();
     const cards = page.locator('.projects a:visible');
     await expect(cards).toHaveCount(count);
