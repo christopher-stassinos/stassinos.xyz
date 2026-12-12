@@ -4,7 +4,7 @@ Christopher Stassinos — cybersecurity and enterprise IT.
 
 [Portfolio](https://www.stassinos.xyz/) · [CV](https://www.stassinos.xyz/christopher-stassinos-cv.pdf)
 
-GitHub Pages publishes the repository root from `main`. Keep the custom domain in
+GitHub Pages is configured to build the repository root from `main`. Keep the custom domain in
 `CNAME` and preserve `.nojekyll`. There is no build step for the site.
 
 ## Editing
@@ -22,4 +22,4 @@ Run `npm ci` and `npx playwright install chromium`, or set `CHROMIUM_PATH` to an
 existing Chromium executable after installing dependencies. Run `npm test` for the
 browser checks. For a local preview run `python -m http.server 4173 --bind 127.0.0.1`.
 
-After pushing a release, verify the Pages build and the live homepage and CV.
+After a push, verify the Pages build and compare the public homepage and CV with the committed files. The custom domain can serve a different version even when the build succeeds.
