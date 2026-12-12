@@ -2,34 +2,24 @@
 
 Christopher Stassinos — cybersecurity and enterprise IT.
 
-Live site: https://www.stassinos.xyz/ (the bare domain redirects here).
+[Portfolio](https://www.stassinos.xyz/) · [CV](https://www.stassinos.xyz/christopher-stassinos-cv.pdf)
 
-A static portfolio with seven connected ocean scenes, an ASCII crescent moon, responsive navigation, and a persistent YouTube music player. The artwork supports WebGL2, a Canvas fallback, and reduced motion. Playback starts only after pressing Play.
+GitHub Pages publishes the repository root from `main`. Keep the custom domain in
+`CNAME` and preserve `.nojekyll`. There is no build step for the site.
 
-## Sections
+## Editing
 
-| Route | Section |
-| --- | --- |
-| #/home | Overview |
-| #/bot | Experience |
-| #/memory | Credentials |
-| #/history | Education |
-| #/trajectory | Projects and project briefs |
-| #/metrics | Skills |
-| #/console | Contact and CV |
+- `index.html` contains navigation, the profile, project cards and experience.
+- `assets/folio/app.js` contains the project details, legacy URL mapping and interface.
+- `assets/folio/sculpture.js` renders the six interactive ASCII models.
+- `assets/folio/style.css` contains the responsive layout and themes.
+- `cv/CV.html` is the print source. Run `python build_cv.py` to regenerate the root and assets PDF downloads. Review the rendered page before publishing.
+- When changing a versioned script or stylesheet, update its query string in the HTML to the first 12 characters of its SHA-256 digest.
 
-Legacy project HTML pages and the root CV URL remain available.
+## Local verification
 
-## Editing and deployment
+Run `npm ci` and `npx playwright install chromium`, or set `CHROMIUM_PATH` to an
+existing Chromium executable after installing dependencies. Run `npm test` for the
+browser checks. For a local preview run `python -m http.server 4173 --bind 127.0.0.1`.
 
-- assets/site-content.js contains the profile, project briefs, credentials, and music selection.
-- assets/portfolio.js and assets/portfolio.css provide the interface.
-- assets/ocean-worlds.js, assets/ocean-canvas.js, and assets/lunar-detail.js provide the art.
-- Cloudflare Pages project `stassinos-portfolio` serves the public site over HTTPS. GoDaddy remains the domain registrar; Cloudflare hosts DNS.
-- GitHub stores the source. After committing and pushing a release, run `python deploy_site.py` to publish it. A GitHub push alone does not deploy to Cloudflare.
-- The deployment helper uploads only committed public files. Use `python deploy_site.py --prepare-only` to inspect the upload. Wrangler uses its existing local login; no credentials belong in this repository.
-- `_headers` sets HTTPS transport and content-type protections. Keep Cloudflare Full (Strict), Universal SSL, and Always Use HTTPS enabled.
-- Runtime asset URLs include content hashes to refresh changed files after releases.
-- build_cv.py regenerates the root PDF; copy the finished PDF into assets/ as well.
-
-Serve locally with Python's http.server bound to 127.0.0.1. There is no build step. Browser smoke checks are in tests/; npm test runs them with Playwright.
+After pushing a release, verify the Pages build and the live homepage and CV.

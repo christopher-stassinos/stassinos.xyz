@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="author" content="Christopher Stassinos">
+<title>Christopher Stassinos | Cybersecurity Engineer</title>
+<style>
+@font-face{font-family:Geist;src:url(../assets/folio/geist.woff2);font-weight:100 900}
+@font-face{font-family:Mono;src:url(../assets/folio/geist-mono.woff2);font-weight:100 900}
+@page{size:letter;margin:0}
+*{box-sizing:border-box}
+:root{--ink:#161615;--accent:#ff511c;--line:#c9c9c6}
+body{width:612pt;margin:0 auto;padding:28pt 34pt 27pt;background:white;color:#302f2e;font:10.3pt/1.32 Geist,Arial,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+h1,h2,h3,p{margin:0}
+h1,h2,h3,b{color:var(--ink)}
+header{position:relative;padding:0 111pt 0 0;min-height:98pt;display:flex;flex-direction:column;justify-content:center}
+.art{position:absolute;right:0;top:0;width:98pt;height:98pt}
+.art img{width:100%}
+.art svg{position:absolute;inset:0;width:100%;height:100%;stroke:#757571;fill:none;stroke-width:.65}
+.role{font:550 9.6pt Mono,monospace;text-transform:uppercase;letter-spacing:.95pt;display:flex;gap:8pt;align-items:center;color:var(--ink)}
+.role svg{width:15pt;stroke:var(--accent);fill:none}
+h1{font-size:35pt;font-weight:610;letter-spacing:-2pt;line-height:1.12;margin:4.5pt 0 6pt -1.5pt}
+h1 i,h2 i{display:inline-block;width:.14em;height:.14em;background:var(--accent);margin-left:.035em}
+header p{font-size:10.7pt;letter-spacing:-.085pt;line-height:1.35;max-width:422pt}
+nav{display:flex;align-items:center;justify-content:space-between;font-size:9.65pt;font-weight:500;color:var(--ink);border-block:.65pt solid var(--line);padding:7.5pt 0;margin:11pt 0 0}
+nav span{width:2.5pt;height:2.5pt;background:var(--accent)}
+a{color:inherit;text-decoration:none}
+h2{font-size:17pt;line-height:1.1;font-weight:600;letter-spacing:-.78pt;margin:13pt 0 6pt}
+h3{display:flex;align-items:baseline;font-size:11.4pt;font-weight:650;letter-spacing:-.27pt;margin:9pt 0 1.6pt}
+h3 span{color:#444440;font-weight:450;margin-left:8pt;border-left:.75pt solid var(--line);padding-left:8pt;line-height:1}
+time{margin-left:auto;font:450 9pt Mono,monospace;letter-spacing:-.22pt;color:#42423f}
+section+section{margin-top:12.5pt;border-top:.6pt solid var(--line)}
+section+section h2{margin-top:10pt}
+p{letter-spacing:-.045pt}
+p+p{margin-top:4pt}
+b{font-weight:650;letter-spacing:-.12pt}
+.projects p{margin-top:5pt}
+.projects b{margin-right:5pt}
+.ed b{margin-right:5pt}
+@media screen{html{background:#dededb}body{min-height:792pt}}
+</style>
+</head>
+<body>
+<header>
+  <div class="art" aria-hidden="true">
+    <img alt="" src="knot.png">
+    <svg viewBox="0 0 100 100"><path d="M0 3h6M3 0v6M94 3h6M97 0v6M0 97h6M3 94v6M94 97h6M97 94v6"/></svg>
+  </div>
+  <div class="role"><svg viewBox="0 0 36 36" aria-hidden="true"><path stroke-width="4.5" d="M18 0v36M0 18h36M9 2.4l18 31.2M2.4 9l31.2 18M9 33.6 27 2.4M2.4 27 33.6 9"/></svg>Cybersecurity Engineer</div>
+  <h1>Christopher Stassinos<i></i></h1>
+  <p>6 years of experience in enterprise IT and managed services, with a focus on endpoint security, identity management and incident response.</p>
+</header>
+<nav>
+  San Diego, CA<span></span>
+  <a href="mailto:chrisstassinos@gmail.com">chrisstassinos@gmail.com</a><span></span>
+  <a href="https://www.stassinos.xyz/">stassinos.xyz</a><span></span>
+  <a href="https://linkedin.com/in/christopher-stassinos">LinkedIn</a><span></span>
+  <a href="https://github.com/christopher-stassinos">GitHub</a>
+</nav>
+<section>
+  <h2>Experience<i></i></h2>
+  <h3>MSP Support Engineer<span>724IT</span><time>Jul 2026 – Present</time></h3>
+  <p>Investigate Huntress and Microsoft Defender XDR alerts using endpoint timelines and sign-in logs. Coordinate containment and remediation with clients.</p>
+  <p>Manage accounts, device enrollment, MFA and Conditional Access across Microsoft 365, Entra ID and Intune. Resolve DNS, VLAN, VPN and firewall issues.</p>
+
+  <h3>Slot Systems Technician<span>Jamul Casino</span><time>2025 – 2026</time></h3>
+  <p>Restored slot systems by diagnosing hardware faults, IP addressing errors and network outages.</p>
+
+  <h3>Computer Engineer 2<span>Viejas Casino</span><time>2022 – 2024</time></h3>
+  <p>Supported 1,500+ devices, including servers, workstations and network hardware.</p>
+
+  <h3>PC/LAN Technician<span>Sycuan Casino</span><time>2021 – 2022</time></h3>
+  <p>Resolved overnight outages and managed Active Directory accounts and permissions.</p>
+</section>
+<section class="projects">
+  <h2>Selected projects<i></i></h2>
+  <p><b>SCKit worm remediation</b> Worked with my team to remove malware across our entire client base.</p>
+  <p><b>SIEM &amp; Active Directory lab</b> Wrote Splunk searches to flag failed sign-ins, account lockouts and privilege escalation. Verified that Sysmon events reached Wazuh after a workstation rollback.</p>
+  <p><b>Segmented AI lab</b> Routed AI jobs from a Mac mini and a NucBox to two NVIDIA DGX Sparks over a VLAN.</p>
+</section>
+<section>
+  <h2>Technical skills<i></i></h2>
+  <p><b>Security operations</b> &nbsp; Defender XDR, Huntress, Wazuh, Splunk, Sysmon, Wireshark, tcpdump</p>
+  <p><b>Identity &amp; endpoints</b> &nbsp; Active Directory, Entra ID, Microsoft 365, Intune, MFA, Conditional Access</p>
+  <p><b>Infrastructure</b> &nbsp; WatchGuard Firebox, TCP/IP, DNS, DHCP, VLANs, VPNs, VMware, AWS, SQL migration</p>
+</section>
+<section>
+  <h2>Certifications<i></i></h2>
+  <p>CompTIA Security+ &nbsp;·&nbsp; AWS Cloud Practitioner &nbsp;·&nbsp; IBM Cybersecurity Analyst &nbsp;·&nbsp; Palo Alto Networks Associate</p>
+</section>
+<section class="ed">
+  <h2>Education<i></i></h2>
+  <p><b>B.S. IT Business Management</b> Western Governors University</p>
+  <p><b>Network Security Program</b> City College of San Francisco</p>
+</section>
+</body>
+</html>
