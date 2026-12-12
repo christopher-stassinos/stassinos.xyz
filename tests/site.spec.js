@@ -78,3 +78,37 @@ test('the dice cycle through six models and respect reduced motion',async ({page
   await page.locator('#motion').click();
   await expect(page.locator('#motion')).toHaveAttribute('aria-label','Pause rotation');
 });
+
+test('switching styles keeps dark mode, layout and scroll position', async ({page}) => {
+  const geometry = () => page.evaluate(async () => {
+    await document.fonts.ready;
+    const rects = [...document.querySelectorAll(
+      'header,nav,#theme,#style-switch,h1,.actions a,figure,#object,#change,.rail,.section,.projects a,.print,#contact'
+    )].map(el => {
+      const {x,y,width,height}=el.getBoundingClientRect();
+      return [x,y,width,height];
+    });
+    return [scrollY,document.documentElement.scrollHeight,...rects];
+  });
+  for(const width of [1440,390]){
+    await page.setViewportSize({width,height:844});
+    await page.goto('/?style=classic');
+    const root=page.locator('html');
+    const toggle=page.locator('#style-switch');
+    if(await root.getAttribute('data-theme')!=='dark') await page.locator('#theme').click();
+    await page.locator('#work').evaluate(el=>el.scrollIntoView({behavior:'instant'}));
+    const before=await geometry();
+    await toggle.click();
+    await expect(root).toHaveAttribute('data-style','pixel');
+    await expect(root).toHaveAttribute('data-theme','dark');
+    expect(await geometry()).toEqual(before);
+    await page.locator('img').evaluateAll(imgs=>Promise.all(imgs.map(img=>img.decode())));
+    await expect(page.locator('#shape-name')).toHaveText('Smiley');
+    await page.reload();
+    await expect(root).toHaveAttribute('data-style','pixel');
+    await expect(root).toHaveAttribute('data-theme','dark');
+    await toggle.click();
+    await expect(root).toHaveAttribute('data-style','classic');
+    await expect(root).toHaveAttribute('data-theme','dark');
+  }
+});

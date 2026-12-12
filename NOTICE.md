@@ -6,4 +6,4 @@ Inter Tight and JetBrains Mono are distributed under the SIL Open Font License. 
 
 Space Grotesk is distributed under the SIL Open Font License. The font is sourced from the official google/fonts repository; its license is included in assets/licenses/Space-Grotesk-OFL.txt.
 
-Geist and Geist Mono are distributed under the SIL Open Font License. See the license files in assets/folio/.
+Geist, Geist Mono and Jersey 10 are distributed under the SIL Open Font License. See the license files in assets/folio/.

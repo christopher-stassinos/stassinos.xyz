@@ -12,7 +12,8 @@ GitHub Pages is configured to build the repository root from `main`. Keep the cu
 - `index.html` contains navigation, the profile, project cards and experience.
 - `assets/folio/app.js` contains the project details, legacy URL mapping and interface.
 - `assets/folio/sculpture.js` renders the six interactive ASCII models.
-- `assets/folio/style.css` contains the responsive layout and themes.
+- `assets/folio/style.css` keeps Classic and Pixel on a common responsive layout. They share the same light or dark setting.
+- `assets/folio/wallpaper.js` draws the Pixel landscape. Use `?style=pixel` or `?style=classic` to preview either style.
 - `cv/CV.html` is the print source. Run `python build_cv.py` to regenerate the root and assets PDF downloads. Review the rendered page before publishing.
 - When changing a versioned script or stylesheet, update its query string in the HTML to the first 12 characters of its SHA-256 digest.
 

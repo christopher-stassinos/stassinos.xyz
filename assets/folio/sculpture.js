@@ -22,8 +22,10 @@
     {name:'RAM sticks',kind:'ram'},
     {name:'French pit bull',kind:'dog'}
   ]
-  let W,H,cw,ch,cols,rows,ratio,depth,lum,atlas,points,model=0,tilt=0,turn=0,phase=0,drag=null
-  let playing=!matchMedia('(prefers-reduced-motion:reduce)').matches,visible=true,last=0,frameID
+  const pixelMode=()=>document.documentElement.dataset.style==="pixel"
+  const lastModel={classic:0,pixel:3}
+  let W,H,cw,ch,cols,rows,ratio,depth,lum,atlas,points,model=pixelMode()?3:0,tilt=0,turn=0,phase=0,drag=null
+  let playing=!matchMedia('(prefers-reduced-motion:reduce)').matches,visible=false,last=0,frameID
   function mesh(){
     let shape=shapes[model]
     points=shape.kind?solidParts(shape.kind):Array.from({length:shape.count},(_,i)=>shape.point(tau*i/shape.count,i))
@@ -136,7 +138,7 @@
       const w=p.rx=extent(0),h=p.ry=extent(3)
       left=min(left,p.cx-w);right=max(right,p.cx+w);top=min(top,p.cy-h);bottom=max(bottom,p.cy+h)
     }
-    const scale=min(cols/(right-left),rows*ratio/(bottom-top))*(kind==='ram'?.98:.91)
+    const scale=min(cols/(right-left),rows*ratio/(bottom-top))*(kind==='ram'?.98:.91)*(pixelMode()?.86:1)
     const centerX=(cols-1)*.5-(left+right)*.5*scale
     const centerY=(rows-1)*.5-(top+bottom)*.5*scale/ratio
     depth.fill(-10000);lum.fill(0)
@@ -187,15 +189,19 @@
     atlas=document.createElement('canvas')
     atlas.width=cw*64;atlas.height=ch*4
     const g=atlas.getContext('2d'), styles=getComputedStyle(document.documentElement)
-    const ink=styles.getPropertyValue('--ink'),bg=styles.getPropertyValue('--bg')
+    const ink=pixelMode()&&shapes[model].kind==='smile'?'#171326':styles.getPropertyValue('--ink'),bg=styles.getPropertyValue('--bg')
     const symbols=['..::--+=oxznO#%8@W','..:-~=+*ruxwO#Z%MN','..:/=++iXZYXH$%&BW','..:-~=+xozxON#%8@W']
     g.textAlign='center';g.textBaseline='middle'
     for(let k=0;k<4;k++)for(let n=0;n<64;n++){
       const v=n/63
       g.save()
       g.translate(n*cw,k*ch);g.beginPath();g.rect(0,0,cw,ch);g.clip()
+      if(pixelMode()&&shapes[model].kind==='smile'){
+        g.fillStyle=v<.15?'#fff5ad':v<.33?'#ffdf46':v<.52?'#ffc934':'#ffa52b'
+        g.fillRect(0,0,cw,ch)
+      }
       g.fillStyle=ink;g.globalAlpha=max(0,(v-.6)*2.32);g.fillRect(0,0,cw,ch)
-      g.globalAlpha=min(1,.59+v*1.8)
+      g.globalAlpha=pixelMode()&&shapes[model].kind==='smile'?min(1,.34+v*1.28):min(1,.59+v*1.8)
       g.fillStyle=ink
       g.font=(v<.44?'500 ':'760 ')+Math.ceil(cw*1.72)+'px Mono,monospace'
       const letter=symbols[k][min(symbols[k].length-1,round(v*20))]
@@ -226,7 +232,7 @@
       x0=min(x0,p[4]-p[3]);x1=max(x1,p[4]+p[3])
       y0=min(y0,p[5]-p[3]);y1=max(y1,p[5]+p[3])
     }
-    const scale=.95*min(cols/(x1-x0),rows*ratio/(y1-y0))
+    const scale=(pixelMode()?.82:.95)*min(cols/(x1-x0),rows*ratio/(y1-y0))
     depth.fill(-10000);lum.fill(0)
     for(const p of points){
       const x=(p[4]-(x0+x1)*.5)*scale+cols*.5-.5
@@ -246,7 +252,8 @@
     }
   }
   function render(){
-    const kind=shapes[model].kind
+    if(!depth)return
+    const kind=shapes[model].kind,outline=pixelMode()&&kind==='smile'
     if(kind)solids(kind)
     else curves()
     ctx.clearRect(0,0,W,H)
@@ -255,6 +262,7 @@
       if(z<-1000)continue
       const occ=kind?0:max(0,(depth[idx-cols*3]||-100)-z-4,(depth[idx-4]||-100)-z-5,(depth[idx+cols*2]||-100)-z-4)
       let darkness=lum[idx]+min(.27,occ*.027)
+      if(outline&&(depth[idx-cols]<-1000||depth[idx+cols]<-1000||depth[idx-1]<-1000||depth[idx+1]<-1000))darkness=1
       const band=round(min(1,max(.092,darkness))*63)
       ctx.drawImage(atlas,band*cw,((idx*1973^j*1427^i*6731)>>4&3)*ch,cw,ch,i*cw,j*ch,cw,ch)
     }
@@ -271,8 +279,9 @@
     motion.setAttribute('aria-label',motion.title)
   }
   motion.onclick=()=>{playing=!playing;update()}
-  change.onclick=()=>{
-    model=(model+1)%shapes.length
+  function selectModel(index){
+    model=index
+    lastModel[document.documentElement.dataset.style]=model
     phase=tilt=turn=0;mesh();resize()
     document.querySelector('#shape-name').textContent=shapes[model].name
     canvas.setAttribute('aria-label','ASCII '+shapes[model].name+'. Drag or use the arrow keys to rotate.')
@@ -298,7 +307,9 @@
   document.addEventListener('visibilitychange',update)
   document.addEventListener('themechange',()=>{glyphs();render()})
   new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;update()}).observe(canvas)
-  mesh();resize();update()
+  change.onclick=()=>selectModel((model+1)%shapes.length)
+  document.addEventListener("stylechange",()=>selectModel(lastModel[document.documentElement.dataset.style]))
+  selectModel(model);update()
   new ResizeObserver(resize).observe(canvas)
   document.fonts.ready.then(resize)
 })()

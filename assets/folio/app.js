@@ -71,11 +71,44 @@ sound.onclick=async()=>{
 }
 /* Theme & navigation */
 const root=document.documentElement
+const styleSwitch=$('#style-switch')
+function updateTint(){
+  const pixel=root.dataset.style==='pixel',dark=root.dataset.theme==='dark'
+  $('meta[name="theme-color"]').content=pixel?(dark?'#191628':'#fffdf4'):(dark?'#151514':'#f8f8f6')
+}
+
+function applyStyle(){
+  const pixel=root.dataset.style==='pixel'
+  const action=pixel?'Switch to Classic':'Switch to Pixel'
+  styleSwitch.setAttribute('aria-label',action+' style')
+  styleSwitch.querySelector('.hint').textContent=action
+  for(const asset of document.querySelectorAll('[data-classic][data-pixel]')){
+    const attr=asset.tagName==='LINK'?'href':'src'
+    const next=asset.dataset[root.dataset.style]
+    if(asset.getAttribute(attr)!==next)asset.setAttribute(attr,next)
+  }
+  updateTint()
+  document.dispatchEvent(new Event('stylechange'))
+}
+
+styleSwitch.onclick=()=>{
+  root.dataset.style=root.dataset.style==='pixel'?'classic':'pixel'
+  try{localStorage.csStyle=root.dataset.style}catch{}
+  const url=new URL(location.href)
+  if(url.searchParams.has('style')){
+    url.searchParams.delete('style')
+    try{history.replaceState(history.state,'',url)}catch{}
+  }
+  applyStyle()
+  scrollState()
+}
+applyStyle()
+
 function updateTheme(){
   const dark=root.dataset.theme==='dark'
   $('#theme use').setAttribute('href',dark?'#sun':'#moon')
   $('#theme').setAttribute('aria-label',dark?'Switch to light theme':'Switch to dark theme')
-  $('meta[name="theme-color"]').content=dark?'#151514':'#f8f8f6'
+  updateTint()
   document.dispatchEvent(new Event('themechange'))
 }
 $('#theme').onclick=()=>{
@@ -121,7 +154,7 @@ const studies={
   ai:{
     field:'AI infrastructure',
     lead:'I set up a dedicated VLAN for a Mac mini, a NucBox and two NVIDIA DGX Spark systems.',
-    diagram:'assets/folio/ai-fabric.svg',alt:'Mac mini and NucBox clients share a VLAN with two NVIDIA DGX Spark compute nodes.',
+    diagram:true,alt:'Mac mini and NucBox clients share a VLAN with two NVIDIA DGX Spark compute nodes.',
     steps:[
       ['Job routing','I submit jobs from either client. The Sparks run the AI workloads and return the results over the lab network.']
     ]
@@ -129,12 +162,12 @@ const studies={
   firebox:{
     field:'Network security',
     lead:'I configured and installed a WatchGuard Firebox firewall to control network traffic.',
-    diagram:'assets/folio/firebox.svg'
+    diagram:true
   },
   sql:{
     field:'Database infrastructure',
     lead:'I migrated SQL services to a new database environment.',
-    diagram:'assets/folio/migration.svg'
+    diagram:true
   },
   sckit:{
     field:'Incident response',
@@ -166,7 +199,7 @@ const studies={
   antminer:{
     field:'Mining hardware',
     lead:'I set up a Bitmain Antminer to mine Bitcoin using Braiins OS firmware.',
-    diagram:'assets/folio/antminer.svg',alt:'Illustration of an air-cooled Antminer.',
+    diagram:true,alt:'Illustration of an air-cooled Antminer.',
     steps:[
       ['Firmware','Braiins OS lets operators set a power limit and automatically tunes individual chips within that budget.']
     ]
@@ -199,7 +232,7 @@ function showCase(){
   const following=visible[(visible.indexOf(current)+1)%visible.length]
   $('#discipline').textContent=item.field
   $('#project-title').textContent=current.querySelector('h3').textContent
-  const diagram=item.diagram?'<img class="topology" src="'+item.diagram+'" alt="'+(item.alt||'')+'" width="780" height="406">':''
+  const diagram=item.diagram?'<img class="topology" src="'+current.querySelector('img').getAttribute('src')+'" alt="'+(item.alt||'')+'" width="780" height="406">':''
   $('#case-content').innerHTML='<p>'+item.lead+'</p>'+diagram+
     (item.steps||[]).map(([label,copy])=>'<h3>'+label+'</h3><p>'+copy+'</p>').join('')+
     (item.sources?'<h3>Incident reports</h3><div class="reports">'+item.sources.map(([label,url])=>'<a href="'+url+'" target="_blank" rel="noopener noreferrer">'+label+'</a>').join('')+'</div>':'')
