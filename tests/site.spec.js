@@ -97,18 +97,37 @@ test('switching styles keeps dark mode, layout and scroll position', async ({pag
     const toggle=page.locator('#style-switch');
     if(await root.getAttribute('data-theme')!=='dark') await page.locator('#theme').click();
     await page.locator('#work').evaluate(el=>el.scrollIntoView({behavior:'instant'}));
+    await expect(toggle).toHaveAccessibleName('Switch to Vice style');
     const before=await geometry();
     await toggle.click();
-    await expect(root).toHaveAttribute('data-style','pixel');
+    await expect(root).toHaveAttribute('data-style','vice');
     await expect(root).toHaveAttribute('data-theme','dark');
     expect(await geometry()).toEqual(before);
     await page.locator('img').evaluateAll(imgs=>Promise.all(imgs.map(img=>img.decode())));
-    await expect(page.locator('#shape-name')).toHaveText('Smiley');
+    await expect(page.locator('#shape-name')).toHaveText('Smiley with sunglasses');
+    await expect(toggle).toHaveAccessibleName('Switch to Classic style');
+    await expect(page.locator('.projects img[src^="assets/folio/vice/"]')).toHaveCount(9);
     await page.reload();
-    await expect(root).toHaveAttribute('data-style','pixel');
+    await expect(root).toHaveAttribute('data-style','vice');
     await expect(root).toHaveAttribute('data-theme','dark');
     await toggle.click();
     await expect(root).toHaveAttribute('data-style','classic');
     await expect(root).toHaveAttribute('data-theme','dark');
   }
+});
+
+test('saved Pixel preferences and old preview links open Vice', async ({page})=>{
+  await page.goto('/');
+  await page.evaluate(()=>{localStorage.csStyle='pixel';localStorage.csTheme='dark'});
+  await page.reload();
+  await expect(page.locator('html')).toHaveAttribute('data-style','vice');
+  await expect(page.locator('html')).toHaveAttribute('data-theme','dark');
+  expect(await page.evaluate(()=>localStorage.csStyle)).toBe('vice');
+  await page.locator('#style-switch').click();
+  await expect(page.locator('html')).toHaveAttribute('data-style','classic');
+  await page.goto('/?style=pixel#work');
+  await expect(page.locator('html')).toHaveAttribute('data-style','vice');
+  await expect(page.locator('#work')).toBeInViewport();
+  await page.locator('#style-switch').click();
+  await expect(page).toHaveURL(/\/#work$/);
 });

@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 780 406" width="780" height="406">
+<title>Mac mini and NucBox connected over a VLAN to two NVIDIA DGX Sparks</title>
+<defs>
+  <pattern id="dots" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="9" cy="9" r="1" fill="#76326f"/></pattern>
+  <pattern id="vents" width="7" height="6" patternUnits="userSpaceOnUse"><path d="M1 1h4M4 4h2" stroke="#221339" stroke-width="1.8"/></pattern>
+  <pattern id="lines" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M0 0v4" stroke="#221339" stroke-width="2"/></pattern>
+  <g id="spark" stroke="#221339" stroke-width="2" stroke-linejoin="round">
+    <path d="M-88 0 0 39 88 0V34L0 73 -88 34Z" fill="#ff458a"/>
+    <path d="M0 39 88 0V34L0 73Z" fill="url(#lines)"/>
+    <path transform="matrix(1 .443 0 1 -88 0)" d="M3 4H83V30H3Z" fill="url(#vents)" stroke="none"/>
+    <path d="M-88 0 0 -39 88 0 0 39Z" fill="#ff458a"/>
+    <path d="M-77 0 0 -34 77 0 0 34Z" stroke="#221339" stroke-width="1" fill="none"/>
+    <g fill="#221339" stroke="none">
+      <path d="M-26 0 0-12 26 0 0 12Z"/>
+      <path d="M-14 0 0-6 14 0 0 6Z" fill="#ff458a"/>
+      <path d="M-6 0 0-3 6 0 0 3Z"/>
+    </g>
+    <path d="M-81 11l9 4" stroke="white" stroke-width="3"/>
+  </g>
+  <path id="wire" d="M178 87H259L342 185H390M178 286H259L342 209H390M390 185H438L521 87H599M390 209H438L521 286H599"/>
+</defs>
+<rect width="780" height="406" fill="#221339"/><rect width="780" height="406" fill="url(#dots)" opacity=".7"/>
+<g fill="none" stroke-linejoin="round">
+  <use xlink:href="#wire" stroke="#ff458a" stroke-width="2.4"/>
+  <use xlink:href="#wire" transform="translate(0 9)" stroke="#ff458a" stroke-width="1.5"/>
+  <use xlink:href="#wire" transform="translate(0 -9)" stroke="#ff458a" stroke-width="1.5"/>
+  <use xlink:href="#wire" class="pulse" stroke="#fff4f7" stroke-width="3" stroke-dasharray="14 168"/>
+</g>
+<style>@media(prefers-reduced-motion:no-preference){.pulse{animation:flow 2.1s linear 2}}@keyframes flow{to{stroke-dashoffset:-182}}</style>
+<g fill="#ff458a"><circle cx="259" cy="87" r="5"/><circle cx="259" cy="286" r="5"/><circle cx="521" cy="87" r="5"/><circle cx="521" cy="286" r="5"/></g>
+<g transform="translate(390 196)" stroke="#ff458a" fill="#221339">
+  <path d="M-88 0 0-46 88 0 0 46Z" stroke-dasharray="4 6"/>
+  <path d="M-69 0 0-35 69 0 0 35Z" stroke-width="2"/>
+  <text y="8" text-anchor="middle" fill="#fff4f7" stroke="none" font-family="monospace" font-size="24" font-weight="bold">VLAN</text>
+</g>
+<g transform="translate(145 77)" stroke="#221339" stroke-width="2">
+  <path d="M-80 0H80V25Q80 30 70 34L10 60Q0 64-10 60L-70 34Q-80 30-80 25Z" fill="#94deeb"/>
+  <path d="M0 29 80 0V25Q80 30 70 34L10 60Q5 62 0 62Z" fill="url(#lines)" stroke="none"/>
+  <path d="M-70-6 -11-32Q0-36 11-32L70-6Q89 0 70 7L11 33Q0 37-11 33L-70 7Q-89 0-70-6Z" fill="#fff4f7"/>
+  <path d="M-63 24l10 4m6 3 10 4" stroke-width="4"/>
+  <circle cx="-16" cy="45" r="2"/>
+</g>
+<g transform="translate(145 269)" stroke="#221339" stroke-linejoin="round" stroke-width="2">
+  <path d="M-71 0 0 31 71 0V35L0 66 -71 35Z" fill="#b5f7f1"/>
+  <path d="M0 31 71 0V35L0 66Z" fill="url(#lines)"/>
+  <path d="M-71 0 0-31 71 0 0 31Z" fill="#fff4f7"/>
+  <path transform="matrix(1 .44 -1 .44 0 -23)" d="M0 0H52V52H0Z" fill="url(#vents)" stroke="none"/>
+  <path d="M-57 23l10 4m6 3 10 4" stroke-width="5"/>
+  <circle cx="-15" cy="43" r="4" fill="#ff458a"/>
+</g>
+<use xlink:href="#spark" x="630" y="72"/><use xlink:href="#spark" x="630" y="264"/>
+<g font-family="monospace" text-anchor="middle" font-size="23" fill="#fff4f7">
+  <text x="145" y="175">Mac mini</text><text x="145" y="369">NucBox</text>
+  <text x="630" y="175">DGX Spark</text><text x="630" y="369">DGX Spark</text>
+</g>
+</svg>

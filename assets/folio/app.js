@@ -73,16 +73,15 @@ sound.onclick=async()=>{
 const root=document.documentElement
 const styleSwitch=$('#style-switch')
 function updateTint(){
-  const pixel=root.dataset.style==='pixel',dark=root.dataset.theme==='dark'
-  $('meta[name="theme-color"]').content=pixel?(dark?'#191628':'#fffdf4'):(dark?'#151514':'#f8f8f6')
+  $('meta[name="theme-color"]').content=getComputedStyle(root).getPropertyValue('--bg').trim()
 }
 
 function applyStyle(){
-  const pixel=root.dataset.style==='pixel'
-  const action=pixel?'Switch to Classic':'Switch to Pixel'
+  const vice=root.dataset.style==='vice'
+  const action=vice?'Switch to Classic':'Switch to Vice'
   styleSwitch.setAttribute('aria-label',action+' style')
   styleSwitch.querySelector('.hint').textContent=action
-  for(const asset of document.querySelectorAll('[data-classic][data-pixel]')){
+  for(const asset of document.querySelectorAll('[data-classic][data-vice]')){
     const attr=asset.tagName==='LINK'?'href':'src'
     const next=asset.dataset[root.dataset.style]
     if(asset.getAttribute(attr)!==next)asset.setAttribute(attr,next)
@@ -92,7 +91,7 @@ function applyStyle(){
 }
 
 styleSwitch.onclick=()=>{
-  root.dataset.style=root.dataset.style==='pixel'?'classic':'pixel'
+  root.dataset.style=root.dataset.style==='vice'?'classic':'vice'
   try{localStorage.csStyle=root.dataset.style}catch{}
   const url=new URL(location.href)
   if(url.searchParams.has('style')){

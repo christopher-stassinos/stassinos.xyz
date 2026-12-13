@@ -13,10 +13,10 @@
   <meta property="og:description" content="San Diego cybersecurity engineer with 6 years of IT experience. Projects, experience and CV.">
   <meta property="og:image" content="https://www.stassinos.xyz/icarus.jpeg">
   <meta name="twitter:card" content="summary">
-  <link rel="icon" href="assets/folio/mark.svg" data-classic="assets/folio/mark.svg" data-pixel="assets/folio/pc.svg">
+  <link rel="icon" href="assets/folio/mark.svg" data-classic="assets/folio/mark.svg" data-vice="assets/folio/palm.svg">
   <link rel="preload" href="assets/folio/geist.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/folio/geist-mono.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/folio/style.css?v=9ce5f90db74c">
+  <link rel="stylesheet" href="assets/folio/style.css?v=d44d78c6ac5c">
   <script>
     // Only the visual style changes. The color theme belongs to the whole page.
     ;(()=>{
@@ -24,15 +24,28 @@
       let style='classic'
       try{
         if(localStorage.csTheme==='dark')root.dataset.theme='dark'
-        if(localStorage.csStyle==='pixel')style='pixel'
+        // Migrate the retired style without changing a visitor's light/dark choice.
+        const saved=localStorage.csStyle
+        if(saved==='vice'||saved==='pixel')style='vice'
+        if(saved==='pixel')localStorage.csStyle='vice'
       }catch{}
-      root.dataset.style=['pixel','classic'].includes(preview)?preview:style
+      if(preview==='vice'||preview==='pixel')style='vice'
+      if(preview==='classic')style='classic'
+      root.dataset.style=style
     })()
   </script>
 
 </head>
 <body>
 <svg style="display:none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<symbol id="palm" viewBox="0 0 40 40">
+ <path fill="#ffb741" d="M14 3h13v2h4v3h3v3h2v4h2v9H3v-9h2v-4h2V8h3V5h4z"/>
+ <path fill="#ff7454" d="M5 12h31v3h2v3H3v-3h2z"/>
+ <path fill="#ff3385" d="M3 18h35v6H3zm1 8h33v3H4zm2 5h29v2H6z"/>
+ <path fill="#16dccf" d="M10 35h21v2H10z"/>
+ <path fill="#201436" d="M19 17h3v6h2v4h2v3h2v3h2v3h2v2h-7v-3h-2v-4h-2v-5h-1v-5h-1z"/>
+ <path fill="#201436" d="M18 15h4v4h-4zM18 16v-4h-2v-2h-3V8H7v2h4v2h2v3h2v2h3zM20 15v-5h2V7h2V5h8v2h-4v2h-2v3h-2v4zM20 14h6v-2h5v2h3v2h2v3h-3v-2h-5v-1h-5v2h-3zM21 17h6v2h2v2h1v5h-2v-2h-2v-3h-3v-2h-2zM20 17h-6v2h-3v3H9v7h2v-3h2v-2h2v-3h3v-2h2zM18 14H9v1H6v2H4v2H2v3h2v-2h4v-2h5v-1h5z"/>
+</symbol>
 <symbol id="pc" viewBox="0 0 32 32">
  <path fill="#161323" d="M4 1h23v2h2v20h-2v2h-7v2h5v3H6v-3h5v-2H4v-2H2V3h2z"/>
  <path fill="#eeeaf6" d="M4 3h23v20H4z"/><path fill="#9b93b6" d="M25 4h2v19H4v-2h21zM13 25h5v2h-5z"/><path fill="#fff" d="M4 3h22v2H6v16H4z"/>
@@ -91,13 +104,13 @@
 <a class="skip" href="#work">Skip to projects</a>
 <header>
   <div class="shell head">
-    <a class="brand" href="#home" aria-label="Christopher Stassinos, home"><svg class="pixel" aria-hidden="true"><use href="#pc"/></svg><span class="pixel">Stassinos</span><svg class="classic-only" aria-hidden="true"><use href="#cs"/></svg></a>
+    <a class="brand" href="#home" aria-label="Christopher Stassinos, home"><svg class="vice-only" aria-hidden="true"><use href="#palm"/></svg><span class="vice-only">Stassinos</span><svg class="classic-only" aria-hidden="true"><use href="#cs"/></svg></a>
     <nav id="navigation" aria-label="Main"><a href="#home" aria-current="location">Home</a><a href="#work">Projects</a><a href="#experience">Experience</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
     <div class="utilities">
       <button id="sound" aria-pressed="false" aria-label="Ambient sound"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><span>Sound off</span></button>
-      <button id="style-switch" aria-label="Switch to Pixel style">
-        <svg class="classic-only" aria-hidden="true"><use href="#pc"/></svg><svg class="pixel" aria-hidden="true"><use href="#cs"/></svg>
-        <span class="hint" aria-hidden="true">Switch to Pixel</span>
+      <button id="style-switch" aria-label="Switch to Vice style">
+        <svg class="classic-only" aria-hidden="true"><use href="#palm"/></svg><svg class="vice-only" aria-hidden="true"><use href="#cs"/></svg>
+        <span class="hint" aria-hidden="true">Switch to Vice</span>
       </button>
       <button id="theme" aria-label="Switch to dark theme"><svg><use href="#moon"/></svg></button>
       <button id="toggle" aria-expanded="false" aria-controls="navigation" aria-label="Open navigation"><svg><use href="#menu"/></svg></button>
@@ -106,14 +119,14 @@
 </header>
 <main>
 <section id="home" aria-label="Introduction">
-  <div class="sky"><canvas id="landscape" class="pixel" aria-hidden="true"></canvas>
+  <div class="sky"><canvas id="landscape" class="vice-only" aria-hidden="true"></canvas>
   <div class="hero shell">
     <div class="intro">
-      <div class="eyebrow"><svg class="classic-only" aria-hidden="true"><use href="#asterisk"/></svg><b class="pixel" aria-hidden="true"></b>Cybersecurity Engineer</div>
+      <div class="eyebrow"><svg class="classic-only" aria-hidden="true"><use href="#asterisk"/></svg><b class="vice-only" aria-hidden="true"></b>Cybersecurity Engineer</div>
       <h1>Christopher<br>Stassinos<span class="classic-only">.</span></h1>
       <p>I investigate security alerts, protect devices and manage access to company systems.</p>
       <div class="actions">
-        <a href="#work" class="button"><svg class="pixel" aria-hidden="true"><use href="#folder"/></svg><svg class="classic-only" aria-hidden="true"><use href="#grid"/></svg>View projects</a>
+        <a href="#work" class="button"><svg class="vice-only" aria-hidden="true"><use href="#folder"/></svg><svg class="classic-only" aria-hidden="true"><use href="#grid"/></svg>View projects</a>
         <a class="cv" href="christopher-stassinos-cv.pdf" download="Christopher-Stassinos.pdf"><svg><use href="#download"/></svg>Download CV</a>
       </div>
     </div>
@@ -140,7 +153,7 @@
 </section>
 <section id="work" class="shell section">
   <div class="section-title">
-    <h2><svg class="pixel" aria-hidden="true"><use href="#folder"/></svg>Projects<span class="classic-only">.</span></h2>
+    <h2><svg class="vice-only" aria-hidden="true"><use href="#folder"/></svg>Projects<span class="classic-only">.</span></h2>
     <div class="filters" role="group" aria-label="Filter projects">
       <button aria-pressed="true" data-filter="all">All</button>
       <button aria-pressed="false" data-filter="security">Security</button>
@@ -149,7 +162,7 @@
   </div>
   <div class="projects">
     <a href="#ai" data-category="systems" class="featured">
-      <div class="print"><img alt="" src="assets/folio/ai-fabric.svg" data-classic="assets/folio/ai-fabric.svg" data-pixel="assets/folio/pixel/ai-fabric.svg" width="780" height="406"></div>
+      <div class="print"><img alt="" src="assets/folio/ai-fabric.svg" data-classic="assets/folio/ai-fabric.svg" data-vice="assets/folio/vice/ai-fabric.svg" width="780" height="406"></div>
       <div class="feature-copy">
         <small class="eyebrow"><svg><use href="#asterisk"/></svg>AI infrastructure</small>
         <h3>Segmented AI lab</h3>
@@ -158,17 +171,17 @@
       </div>
     </a>
     <a href="#firebox" data-category="security">
-      <div class="print"><img alt="" src="assets/folio/firebox.svg" data-classic="assets/folio/firebox.svg" data-pixel="assets/folio/pixel/firebox.svg" width="780" height="406"></div>
+      <div class="print"><img alt="" src="assets/folio/firebox.svg" data-classic="assets/folio/firebox.svg" data-vice="assets/folio/vice/firebox.svg" width="780" height="406"></div>
       <h3>WatchGuard Firebox</h3>
       <p>Firewall setup and installation.</p>
     </a>
     <a href="#sql" data-category="systems">
-      <div class="print"><img alt="" src="assets/folio/migration.svg" data-classic="assets/folio/migration.svg" data-pixel="assets/folio/pixel/migration.svg" width="780" height="406"></div>
+      <div class="print"><img alt="" src="assets/folio/migration.svg" data-classic="assets/folio/migration.svg" data-vice="assets/folio/vice/migration.svg" width="780" height="406"></div>
       <h3>SQL services migration</h3>
       <p>Moving database services to a new environment.</p>
     </a>
     <a href="#sckit" data-category="security" class="featured">
-      <div class="print"><img alt="" src="assets/folio/sckit.svg" data-classic="assets/folio/sckit.svg" data-pixel="assets/folio/pixel/sckit.svg" width="780" height="406"></div>
+      <div class="print"><img alt="" src="assets/folio/sckit.svg" data-classic="assets/folio/sckit.svg" data-vice="assets/folio/vice/sckit.svg" width="780" height="406"></div>
       <div class="feature-copy">
         <small class="eyebrow"><svg><use href="#asterisk"/></svg>Incident response</small>
         <h3>SCKit worm remediation</h3>
@@ -177,17 +190,17 @@
       </div>
     </a>
     <a href="#siem" data-category="security">
-      <div class="print"><img alt="" src="assets/folio/recovery.svg" data-classic="assets/folio/recovery.svg" data-pixel="assets/folio/pixel/recovery.svg" width="780" height="406"></div>
+      <div class="print"><img alt="" src="assets/folio/recovery.svg" data-classic="assets/folio/recovery.svg" data-vice="assets/folio/vice/recovery.svg" width="780" height="406"></div>
       <h3>SIEM &amp; Active Directory lab</h3>
       <p>Detecting suspicious sign-ins and recovering security logs.</p>
     </a>
     <a href="#traffic" data-category="security">
-      <div class="print"><img alt="" src="assets/folio/packet.svg" data-classic="assets/folio/packet.svg" data-pixel="assets/folio/pixel/packet.svg" width="780" height="406"></div>
+      <div class="print"><img alt="" src="assets/folio/packet.svg" data-classic="assets/folio/packet.svg" data-vice="assets/folio/vice/packet.svg" width="780" height="406"></div>
       <h3>Network traffic analysis</h3>
       <p>Finding exposed credentials in packet captures.</p>
     </a>
     <a href="#antminer" data-category="systems" class="featured miner">
-      <div class="print"><img alt="" src="assets/folio/antminer.svg" data-classic="assets/folio/antminer.svg" data-pixel="assets/folio/pixel/antminer.svg" width="780" height="406"></div>
+      <div class="print"><img alt="" src="assets/folio/antminer.svg" data-classic="assets/folio/antminer.svg" data-vice="assets/folio/vice/antminer.svg" width="780" height="406"></div>
       <div class="feature-copy">
         <small class="eyebrow"><svg><use href="#asterisk"/></svg>Mining hardware</small>
         <h3>Antminer with Braiins OS</h3>
@@ -196,19 +209,19 @@
       </div>
     </a>
     <a href="#flux" data-category="systems">
-      <div class="print"><img alt="" src="assets/folio/flux.svg" data-classic="assets/folio/flux.svg" data-pixel="assets/folio/pixel/flux.svg" width="780" height="406"></div>
+      <div class="print"><img alt="" src="assets/folio/flux.svg" data-classic="assets/folio/flux.svg" data-vice="assets/folio/vice/flux.svg" width="780" height="406"></div>
       <h3>Flux infrastructure</h3>
       <p>Hosting WordPress and running a FluxNode.</p>
     </a>
     <a href="#market" data-category="systems">
-      <div class="print"><img alt="" src="assets/folio/compute.svg" data-classic="assets/folio/compute.svg" data-pixel="assets/folio/pixel/compute.svg" width="780" height="406"></div>
+      <div class="print"><img alt="" src="assets/folio/compute.svg" data-classic="assets/folio/compute.svg" data-vice="assets/folio/vice/compute.svg" width="780" height="406"></div>
       <h3>Public Market Lab</h3>
       <p>Training models without interrupting market data collection.</p>
     </a>
   </div>
 </section>
 <section id="experience" class="shell section split">
-  <h2><svg class="pixel" aria-hidden="true"><use href="#briefcase"/></svg>Experience<span class="classic-only">.</span></h2>
+  <h2><svg class="vice-only" aria-hidden="true"><use href="#briefcase"/></svg>Experience<span class="classic-only">.</span></h2>
   <div class="roles">
     <details open>
       <summary><small>Jul 2026 – Present</small><h3>MSP Support Engineer</h3><span>724IT</span></summary>
@@ -229,7 +242,7 @@
   </div>
 </section>
 <section id="about" class="shell section split">
-  <h2><svg class="pixel" aria-hidden="true"><use href="#pc"/></svg>About<span class="classic-only">.</span></h2>
+  <h2><svg class="vice-only" aria-hidden="true"><use href="#pc"/></svg>About<span class="classic-only">.</span></h2>
   <div class="bio">
     <p>I’m a cybersecurity engineer in San Diego with 6 years of IT experience.</p>
     <p>I work in managed services at 724IT. I previously supported networks and devices at Sycuan, Viejas and Jamul casinos.</p>
@@ -245,14 +258,14 @@
 </section>
 <section id="contact">
   <div class="shell">
-    <div class="eyebrow"><svg class="pixel" aria-hidden="true"><use href="#envelope"/></svg><svg class="classic-only" aria-hidden="true"><use href="#asterisk"/></svg>Contact</div>
+    <div class="eyebrow"><svg class="vice-only" aria-hidden="true"><use href="#envelope"/></svg><svg class="classic-only" aria-hidden="true"><use href="#asterisk"/></svg>Contact</div>
     <h2>Get in touch<span class="classic-only">.</span></h2>
     <p>I’m open to cybersecurity and enterprise IT roles.</p>
     <div class="address"><a href="mailto:chrisstassinos@gmail.com">chrisstassinos@gmail.com</a>
       <button class="icon" id="copy-email" title="Copy email address" aria-label="Copy email address"><svg><use href="#copy"/></svg></button>
       <span class="feedback" role="status"></span>
     </div>
-    <footer><a class="brand" href="#home" aria-label="Christopher Stassinos, home"><svg class="pixel" aria-hidden="true"><use href="#pc"/></svg><span class="pixel">Stassinos</span><svg class="classic-only" aria-hidden="true"><use href="#cs"/></svg></a>
+    <footer><a class="brand" href="#home" aria-label="Christopher Stassinos, home"><svg class="vice-only" aria-hidden="true"><use href="#palm"/></svg><span class="vice-only">Stassinos</span><svg class="classic-only" aria-hidden="true"><use href="#cs"/></svg></a>
       <div class="social">
         <a href="https://github.com/christopher-stassinos"><svg><use href="#github"/></svg>GitHub</a>
         <a href="https://linkedin.com/in/christopher-stassinos"><svg><use href="#linkedin"/></svg>LinkedIn</a>
@@ -271,8 +284,8 @@
     <div class="next"><small>Next project</small><a id="next-project"></a></div>
   </article>
 </dialog>
-<script src="assets/folio/app.js?v=79955cec42a8"></script>
-<script src="assets/folio/sculpture.js?v=acfb0f588196"></script>
-<script src="assets/folio/wallpaper.js?v=088a4f807026"></script>
+<script src="assets/folio/app.js?v=207bcf3379a0"></script>
+<script src="assets/folio/sculpture.js?v=70fd04746514"></script>
+<script src="assets/folio/wallpaper.js?v=551170641bb2"></script>
 </body>
 </html>

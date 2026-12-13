@@ -22,9 +22,25 @@
     {name:'RAM sticks',kind:'ram'},
     {name:'French pit bull',kind:'dog'}
   ]
-  const pixelMode=()=>document.documentElement.dataset.style==="pixel"
-  const lastModel={classic:0,pixel:3}
-  let W,H,cw,ch,cols,rows,ratio,depth,lum,atlas,points,model=pixelMode()?3:0,tilt=0,turn=0,phase=0,drag=null
+  const viceMode=()=>document.documentElement.dataset.style==='vice'
+  const lastModel={classic:0,vice:3}
+  // Lens materials occupy the extra columns of the ASCII glyph atlas.
+  const lenses=['#26153e','#422066','#653490','#ad3b9e','#f45299','#ff9eb2','#ffdd9a','#56eafa','#c6ffff']
+  function glasses(x,y,z,shade){
+    const a=abs(x),v=y+.494+(a-.5)*.042
+    if(v<0||v>.513)return shade
+    if(v<.104)return 1
+    const inset=v>.435?.105:v>.37?.048:0
+    const left=.058+.14*v+inset,right=.883-.21*v-inset
+    if(a<left||a>right||z<.25)return shade
+    if(v<.139||v>.449||a<left+.052||a>right-.048)return 1
+    // Two slashes of cyan light in each mirrored lens.
+    const ray=(x<0?x+.83:x-.08)+v*.78
+    if((ray>.46&&ray<.516)||(ray>.557&&ray<.59))return v<.22?72:71
+    if(v>.397)return 65
+    return 64+Math.floor((v-.138)*22)
+  }
+  let W,H,cw,ch,cols,rows,ratio,depth,lum,atlas,points,model=viceMode()?3:0,tilt=0,turn=0,phase=0,drag=null
   let playing=!matchMedia('(prefers-reduced-motion:reduce)').matches,visible=false,last=0,frameID
   function mesh(){
     let shape=shapes[model]
@@ -122,6 +138,7 @@
   }
 
   function solids(kind){
+    const shades=kind==='smile'&&viceMode()
     const view=kind==='ram'
       ? rotation(tilt-.32+.16*sin(phase*.82),turn+.42+.47*sin(phase),-.47+.07*sin(phase*.51))
       : rotation(tilt+.06*sin(phase*1.3),turn-.08+.33*sin(phase),.064*sin(phase*.75))
@@ -138,7 +155,7 @@
       const w=p.rx=extent(0),h=p.ry=extent(3)
       left=min(left,p.cx-w);right=max(right,p.cx+w);top=min(top,p.cy-h);bottom=max(bottom,p.cy+h)
     }
-    const scale=min(cols/(right-left),rows*ratio/(bottom-top))*(kind==='ram'?.98:.91)*(pixelMode()?.86:1)
+    const scale=min(cols/(right-left),rows*ratio/(bottom-top))*(kind==='ram'?.98:.91)*(viceMode()?.86:1)
     const centerX=(cols-1)*.5-(left+right)*.5*scale
     const centerY=(rows-1)*.5-(top+bottom)*.5*scale/ratio
     depth.fill(-10000);lum.fill(0)
@@ -177,7 +194,8 @@
           if(p.detail==='face'&&z>0){
             const pupil=((abs(x)-.297)/.093)**2+((y+.245)/.223)**2
             const smile=abs(Math.hypot(x,y+.102)-.673)
-            if(pupil<1 || (smile<.053 && y>.128) || Math.hypot(abs(x)-.632,y-.13)<.064)shade=.99
+            if((!shades&&pupil<1)||(smile<.053 && y>.128)||Math.hypot(abs(x)-.632,y-.13)<.064)shade=.99
+            if(shades)shade=glasses(x,y,z,shade)
           }
           lum[idx]=shade
         }
@@ -187,27 +205,34 @@
 
   function glyphs(){
     atlas=document.createElement('canvas')
-    atlas.width=cw*64;atlas.height=ch*4
+    atlas.width=cw*(64+lenses.length);atlas.height=ch*4
     const g=atlas.getContext('2d'), styles=getComputedStyle(document.documentElement)
-    const ink=pixelMode()&&shapes[model].kind==='smile'?'#171326':styles.getPropertyValue('--ink'),bg=styles.getPropertyValue('--bg')
+    const mirrored=viceMode()&&shapes[model].kind==='smile'
+    const ink=mirrored?'#171326':styles.getPropertyValue('--ink')
     const symbols=['..::--+=oxznO#%8@W','..:-~=+*ruxwO#Z%MN','..:/=++iXZYXH$%&BW','..:-~=+xozxON#%8@W']
     g.textAlign='center';g.textBaseline='middle'
     for(let k=0;k<4;k++)for(let n=0;n<64;n++){
       const v=n/63
       g.save()
       g.translate(n*cw,k*ch);g.beginPath();g.rect(0,0,cw,ch);g.clip()
-      if(pixelMode()&&shapes[model].kind==='smile'){
-        g.fillStyle=v<.15?'#fff5ad':v<.33?'#ffdf46':v<.52?'#ffc934':'#ffa52b'
+      if(mirrored){
+        g.fillStyle=v<.15?'#fff7af':v<.34?'#ffdc50':v<.51?'#ffab36':v<.64?'#ff7436':'#fc3984'
         g.fillRect(0,0,cw,ch)
       }
       g.fillStyle=ink;g.globalAlpha=max(0,(v-.6)*2.32);g.fillRect(0,0,cw,ch)
-      g.globalAlpha=pixelMode()&&shapes[model].kind==='smile'?min(1,.34+v*1.28):min(1,.59+v*1.8)
+      g.globalAlpha=mirrored?min(1,.34+v*1.28):min(1,.59+v*1.8)
       g.fillStyle=ink
       g.font=(v<.44?'500 ':'760 ')+Math.ceil(cw*1.72)+'px Mono,monospace'
       const letter=symbols[k][min(symbols[k].length-1,round(v*20))]
       g.fillText(letter,cw/2,ch*.515)
       g.restore()
     }
+    if(mirrored)lenses.forEach((color,i)=>{
+      g.fillStyle=color
+      g.fillRect((64+i)*cw,0,cw,atlas.height)
+      g.fillStyle='#17112d33'
+      for(let k=0;k<4;k++)g.fillRect((64+i)*cw,(k+1)*ch-1,cw,1)
+    })
   }
   function resize(){
     const w=canvas.clientWidth,h=canvas.clientHeight
@@ -232,7 +257,7 @@
       x0=min(x0,p[4]-p[3]);x1=max(x1,p[4]+p[3])
       y0=min(y0,p[5]-p[3]);y1=max(y1,p[5]+p[3])
     }
-    const scale=(pixelMode()?.82:.95)*min(cols/(x1-x0),rows*ratio/(y1-y0))
+    const scale=(viceMode()?.82:.95)*min(cols/(x1-x0),rows*ratio/(y1-y0))
     depth.fill(-10000);lum.fill(0)
     for(const p of points){
       const x=(p[4]-(x0+x1)*.5)*scale+cols*.5-.5
@@ -253,7 +278,7 @@
   }
   function render(){
     if(!depth)return
-    const kind=shapes[model].kind,outline=pixelMode()&&kind==='smile'
+    const kind=shapes[model].kind,outline=viceMode()&&kind==='smile'
     if(kind)solids(kind)
     else curves()
     ctx.clearRect(0,0,W,H)
@@ -263,7 +288,7 @@
       const occ=kind?0:max(0,(depth[idx-cols*3]||-100)-z-4,(depth[idx-4]||-100)-z-5,(depth[idx+cols*2]||-100)-z-4)
       let darkness=lum[idx]+min(.27,occ*.027)
       if(outline&&(depth[idx-cols]<-1000||depth[idx+cols]<-1000||depth[idx-1]<-1000||depth[idx+1]<-1000))darkness=1
-      const band=round(min(1,max(.092,darkness))*63)
+      const band=darkness>=64?darkness:round(min(1,max(.092,darkness))*63)
       ctx.drawImage(atlas,band*cw,((idx*1973^j*1427^i*6731)>>4&3)*ch,cw,ch,i*cw,j*ch,cw,ch)
     }
   }
@@ -283,8 +308,9 @@
     model=index
     lastModel[document.documentElement.dataset.style]=model
     phase=tilt=turn=0;mesh();resize()
-    document.querySelector('#shape-name').textContent=shapes[model].name
-    canvas.setAttribute('aria-label','ASCII '+shapes[model].name+'. Drag or use the arrow keys to rotate.')
+    const name=viceMode()&&shapes[model].kind==='smile'?'Smiley with sunglasses':shapes[model].name
+    document.querySelector('#shape-name').textContent=name
+    canvas.setAttribute('aria-label','ASCII '+name+'. Drag or use the arrow keys to rotate.')
   }
   canvas.onpointerdown=e=>{
     if(drag||e.button!==0)return
